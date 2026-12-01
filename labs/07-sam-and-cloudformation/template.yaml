@@ -1,0 +1,24 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Lab 07 sample inventory receipt function
+
+Resources:
+  ReceiptFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: app.lambda_handler
+      Runtime: python3.12
+      MemorySize: 128
+      Timeout: 3
+
+  ReceiptLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${ReceiptFunction}'
+      RetentionInDays: 1
+
+Outputs:
+  FunctionName:
+    Description: Name of the function to invoke for this lab
+    Value: !Ref ReceiptFunction
