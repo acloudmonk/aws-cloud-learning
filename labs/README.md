@@ -5,6 +5,7 @@ The [roadmap](../docs/roadmap.md) describes the planned exercises. Add each lab 
 - [Lab 01 · AWS account, billing, and CLI setup](01-account-and-cli/README.md)
 - [Lab 02 · Store a file in a private S3 bucket](02-private-s3-bucket/README.md)
 - [Lab 03 · Build an isolated VPC and explore EC2](03-ec2-and-vpc/README.md)
+- [Lab 04 · Run a Lambda function and read its logs](04-lambda-and-cloudwatch/README.md)
 
 ```text
 labs/01-account-and-cli/
