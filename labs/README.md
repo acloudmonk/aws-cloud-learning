@@ -1,0 +1,17 @@
+# AWS labs
+
+The [roadmap](../docs/roadmap.md) describes the planned exercises. Add each lab on its own feature branch as you reach it.
+
+```text
+labs/01-account-and-cli/
+└── README.md
+```
+
+Add code or infrastructure templates beside the lab README once the exercise needs them. Include these sections in each lab README.
+
+1. **Goal** — What you will build or observe.
+2. **Prerequisites** — Tools, profile, region, permissions, and expected cost.
+3. **Steps** — Console steps or reproducible commands with placeholders.
+4. **Validation** — Expected behavior or sanitized output.
+5. **Cleanup** — How to remove lab-owned resources and verify removal.
+6. **References** — Relevant official AWS resources and any videos used.
