@@ -8,6 +8,7 @@ The [roadmap](../docs/roadmap.md) describes the planned exercises. Add each lab 
 - [Lab 04 · Run a Lambda function and read its logs](04-lambda-and-cloudwatch/README.md)
 - [Lab 05 · Read DynamoDB items with GetItem, Query, and Scan](05-dynamodb-access-patterns/README.md)
 - [Lab 06 · Deliver SNS notifications to an SQS queue](06-sns-and-sqs/README.md)
+- [Lab 07 · Define a Lambda stack with AWS SAM](07-sam-and-cloudformation/README.md)
 
 ```text
 labs/01-account-and-cli/
