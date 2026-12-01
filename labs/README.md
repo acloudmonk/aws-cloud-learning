@@ -3,6 +3,7 @@
 The [roadmap](../docs/roadmap.md) describes the planned exercises. Add each lab on its own feature branch as you reach it.
 
 - [Lab 01 · AWS account, billing, and CLI setup](01-account-and-cli/README.md)
+- [Lab 02 · Store a file in a private S3 bucket](02-private-s3-bucket/README.md)
 
 ```text
 labs/01-account-and-cli/

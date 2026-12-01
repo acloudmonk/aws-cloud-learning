@@ -5,7 +5,7 @@ Plan for eight weeks at roughly three to five hours per week. For each week, rea
 | Week | Learn | Practice and completion check |
 | --- | --- | --- |
 | 1 | Cloud basics, shared responsibility, Regions and Availability Zones, IAM, billing, AWS CLI v2 | Follow [Lab 01](../labs/01-account-and-cli/README.md) to secure account access, set a budget alert, and verify your named CLI profile without publishing the output. |
-| 2 | S3 buckets, objects, and public access controls | Upload, download, and compare a synthetic file in a private S3 bucket with Block Public Access enabled. Delete the objects and bucket. |
+| 2 | S3 buckets, objects, and public access controls | Follow [Lab 02](../labs/02-private-s3-bucket/README.md) to upload, download, and compare a synthetic file in a private S3 bucket. Verify Block Public Access and clean up the lab resources. |
 | 3 | EC2, VPCs, subnets, routing and security groups | Sketch how a request reaches a test instance. Use a sandbox for EC2 practice, or launch an eligible instance only after checking costs. Verify termination and check for leftover volumes and public IP allocations. |
 | 4 | Lambda, execution roles, API Gateway, and CloudWatch Logs | Run a small Python Lambda with a synthetic test event and locate its log entry. Use the AWS docs to understand how API Gateway exposes it. Remove the function, lab-owned log group, and any lab-created role or API. |
 | 5 | DynamoDB tables, partition keys, and access patterns | Create a table with synthetic items and retrieve one by partition key. Explain when to query versus scan, then remove the table. |
