@@ -1,0 +1,102 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Lab 12 CloudWatch dashboard and alarm for Lab 11 inventory events
+
+Parameters:
+  SourceQueueName:
+    Type: String
+    AllowedPattern: '[A-Za-z0-9_-]{1,80}'
+    Description: Name of the Lab 11 standard source queue
+  DeadLetterQueueName:
+    Type: String
+    AllowedPattern: '[A-Za-z0-9_-]{1,80}'
+    Description: Name of the Lab 11 standard dead-letter queue
+  ConsumerFunctionName:
+    Type: String
+    AllowedPattern: '[A-Za-z0-9_-]{1,64}'
+    Description: Name of the Lab 11 Lambda consumer
+
+Resources:
+  DeadLetterAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: At least one inventory message is visible in the lab dead-letter queue.
+      Namespace: AWS/SQS
+      MetricName: ApproximateNumberOfMessagesVisible
+      Dimensions:
+        - Name: QueueName
+          Value: !Ref DeadLetterQueueName
+      Statistic: Maximum
+      Period: 60
+      EvaluationPeriods: 1
+      DatapointsToAlarm: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+
+  InventoryDashboard:
+    Type: AWS::CloudWatch::Dashboard
+    Properties:
+      DashboardName: !Sub '${AWS::StackName}-${AWS::Region}'
+      DashboardBody: !Sub |
+        {
+          "start": "-PT1H",
+          "periodOverride": "inherit",
+          "widgets": [
+            {
+              "type": "alarm", "x": 0, "y": 0, "width": 24, "height": 3,
+              "properties": {
+                "title": "Inventory dead-letter queue alarm",
+                "alarms": ["${DeadLetterAlarm.Arn}"]
+              }
+            },
+            {
+              "type": "metric", "x": 0, "y": 3, "width": 12, "height": 6,
+              "properties": {
+                "title": "Source queue depth",
+                "region": "${AWS::Region}", "period": 60, "stat": "Maximum",
+                "metrics": [
+                  ["AWS/SQS", "ApproximateNumberOfMessagesVisible", "QueueName", "${SourceQueueName}", {"label": "Visible"}],
+                  ["AWS/SQS", "ApproximateNumberOfMessagesNotVisible", "QueueName", "${SourceQueueName}", {"label": "In flight"}]
+                ]
+              }
+            },
+            {
+              "type": "metric", "x": 12, "y": 3, "width": 12, "height": 6,
+              "properties": {
+                "title": "Source queue oldest message age (seconds)",
+                "region": "${AWS::Region}", "period": 60, "stat": "Maximum",
+                "metrics": [
+                  ["AWS/SQS", "ApproximateAgeOfOldestMessage", "QueueName", "${SourceQueueName}"]
+                ]
+              }
+            },
+            {
+              "type": "metric", "x": 0, "y": 9, "width": 12, "height": 6,
+              "properties": {
+                "title": "Dead-letter queue depth",
+                "region": "${AWS::Region}", "period": 60, "stat": "Maximum",
+                "metrics": [
+                  ["AWS/SQS", "ApproximateNumberOfMessagesVisible", "QueueName", "${DeadLetterQueueName}"]
+                ]
+              }
+            },
+            {
+              "type": "metric", "x": 12, "y": 9, "width": 12, "height": 6,
+              "properties": {
+                "title": "Lambda invocation activity",
+                "region": "${AWS::Region}", "period": 60, "stat": "Sum",
+                "metrics": [
+                  ["AWS/Lambda", "Invocations", "FunctionName", "${ConsumerFunctionName}"],
+                  ["AWS/Lambda", "Errors", "FunctionName", "${ConsumerFunctionName}"],
+                  ["AWS/Lambda", "Throttles", "FunctionName", "${ConsumerFunctionName}"]
+                ]
+              }
+            }
+          ]
+        }
+
+Outputs:
+  DashboardName:
+    Value: !Ref InventoryDashboard
+  DeadLetterAlarmName:
+    Value: !Ref DeadLetterAlarm
