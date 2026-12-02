@@ -14,7 +14,7 @@ Before committing, check `git status --short`, stage specific files, then read `
 
 Review the PR's **Files changed** and validation notes manually before merging. Request an independent reviewer when one is available. Keep each PR focused on one lab or related change and delete its feature branch after merging.
 
-Open the **Checks** tab and review the **Capstone checks** results as part of that manual review. The workflow runs the tests, SAM lint, and SAM build for the inventory API and its asynchronous consumer lab. [Lab 09](labs/09-capstone-quality-checks/README.md) shows how to read the results and reproduce failures.
+Open the **Checks** tab and review the **Capstone checks** results as part of that manual review. The workflow lints the selected lab templates and tests and builds the Lambda applications. [Lab 09](labs/09-capstone-quality-checks/README.md) shows how to read the results and reproduce failures.
 
 ## Keep credentials out of GitHub
 
