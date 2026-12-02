@@ -14,6 +14,7 @@ The [roadmap](../docs/roadmap.md) describes the planned exercises. Add each lab 
 - [Lab 10 · Deploy to a sandbox with GitHub OIDC](10-sandbox-oidc-deployment/README.md)
 - [Lab 11 · Process inventory events with SQS and Lambda](11-async-inventory-events/README.md)
 - [Lab 12 · Monitor inventory events and respond to an incident](12-observability-and-incident-response/README.md)
+- [Lab 13 · Review security, performance, and cost](13-security-performance-and-cost/README.md)
 
 ```text
 labs/01-account-and-cli/
