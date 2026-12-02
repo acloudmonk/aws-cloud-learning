@@ -1,0 +1,6 @@
+{
+  "eventId": "inventory-added-1",
+  "eventType": "InventoryAdded",
+  "itemId": "notebook",
+  "quantity": 8
+}

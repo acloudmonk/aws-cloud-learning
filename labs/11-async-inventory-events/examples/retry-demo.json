@@ -1,0 +1,6 @@
+{
+  "eventId": "inventory-retry-1",
+  "eventType": "InventoryAdded",
+  "itemId": "pencil",
+  "quantity": 12
+}
