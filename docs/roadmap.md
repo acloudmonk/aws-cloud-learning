@@ -11,7 +11,7 @@ Plan for eight weeks at roughly three to five hours per week. For each week, rea
 | 5 | DynamoDB tables, partition keys, sort keys, and access patterns | Follow [Lab 05](../labs/05-dynamodb-access-patterns/README.md) to retrieve one item by its full key, query a category, compare a filtered scan, and remove the table. |
 | 6 | SQS queues, SNS topics, event-driven design | Follow [Lab 06](../labs/06-sns-and-sqs/README.md) to subscribe a standard queue to a standard topic, verify delivery of a synthetic event, and remove the subscription, topic, and queue. |
 | 7 | Infrastructure as code with AWS SAM and CloudFormation | Follow [Lab 07](../labs/07-sam-and-cloudformation/README.md) to lint and build a Lambda stack locally. Optionally deploy it, invoke the function, and verify stack and artifact cleanup. |
-| 8 | Capstone and AWS Well-Architected review | Build a small lab inventory API with API Gateway, Lambda, and DynamoDB. Document a create and read request, the Lambda IAM role, costs, and cleanup. Keep any deployed endpoint authenticated and open the capstone PR for manual review. |
+| 8 | Capstone and AWS Well-Architected review | Follow [Lab 08](../labs/08-serverless-inventory-api/README.md) to build and test a serverless inventory API. Review its IAM boundaries, optional signed requests, costs, and cleanup. |
 
 ## Before a live lab
 
