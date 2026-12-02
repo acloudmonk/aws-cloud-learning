@@ -1,0 +1,132 @@
+name: Deploy capstone to AWS sandbox
+
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Optional full commit SHA from main for redeployment
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aws-sandbox-capstone
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy reviewed capstone revision
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    environment: aws-sandbox
+    defaults:
+      run:
+        shell: bash
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AWS_EC2_METADATA_DISABLED: 'true'
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      CAPSTONE_DIR: labs/08-serverless-inventory-api
+      SAM_CLI_TELEMETRY: '0'
+      STACK_NAME: aws-learning-lab-10
+
+    steps:
+      - name: Check out main at dispatch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Select a reviewed revision
+        env:
+          REQUESTED_REVISION: ${{ inputs.revision }}
+        run: |
+          revision="${REQUESTED_REVISION:-$GITHUB_SHA}"
+          if [[ ! "$revision" =~ ^[0-9a-f]{40}$ ]] ||
+             ! git merge-base --is-ancestor "$revision" "$GITHUB_SHA"; then
+            echo "::error::Enter a full commit SHA from the main history at dispatch."
+            exit 1
+          fi
+          git checkout --detach "$revision"
+          if [[ ! -f "$CAPSTONE_DIR/template.yaml" ]]; then
+            echo "::error::The selected revision does not contain the capstone template."
+            exit 1
+          fi
+
+      - name: Check sandbox configuration
+        env:
+          AWS_SANDBOX_ACCOUNT_ID: ${{ secrets.AWS_SANDBOX_ACCOUNT_ID }}
+          AWS_DEPLOY_ROLE_ARN: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          AWS_CFN_EXECUTION_ROLE_ARN: ${{ secrets.AWS_CFN_EXECUTION_ROLE_ARN }}
+          AWS_SAM_ARTIFACT_BUCKET: ${{ secrets.AWS_SAM_ARTIFACT_BUCKET }}
+        run: |
+          for name in AWS_REGION AWS_SANDBOX_ACCOUNT_ID AWS_DEPLOY_ROLE_ARN AWS_CFN_EXECUTION_ROLE_ARN AWS_SAM_ARTIFACT_BUCKET; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error::Configure $name in the aws-sandbox environment."
+              exit 1
+            fi
+          done
+          role_prefix="arn:aws:iam::$AWS_SANDBOX_ACCOUNT_ID:role/"
+          if [[ ! "$AWS_SANDBOX_ACCOUNT_ID" =~ ^[0-9]{12}$ ||
+                "$AWS_DEPLOY_ROLE_ARN" != "$role_prefix"* ||
+                "$AWS_CFN_EXECUTION_ROLE_ARN" != "$role_prefix"* ||
+                "$AWS_DEPLOY_ROLE_ARN" == "$AWS_CFN_EXECUTION_ROLE_ARN" ]]; then
+            echo "::error::Use two distinct role ARNs in the configured sandbox account."
+            exit 1
+          fi
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Set up the AWS SAM CLI
+        uses: aws-actions/setup-sam@341eee193f458fa5aae5d52c94b0c5cf3a1c5a52 # v3
+        with:
+          version: '1.155.2'
+          use-installer: true
+
+      - name: Test, lint, and build without AWS credentials
+        working-directory: labs/08-serverless-inventory-api
+        run: |
+          python -m pip install boto3==1.42.59
+          python -B -m unittest discover -s tests -v
+          sam validate --lint --template-file template.yaml --region "$AWS_REGION"
+          sam build --template-file template.yaml
+
+      - name: Request temporary AWS credentials
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          aws-region: ${{ vars.AWS_REGION }}
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          allowed-account-ids: ${{ secrets.AWS_SANDBOX_ACCOUNT_ID }}
+          mask-aws-account-id: true
+          role-duration-seconds: 1800
+          role-session-name: GitHubActions-${{ github.run_id }}
+
+      - name: Deploy the sandbox stack
+        working-directory: labs/08-serverless-inventory-api
+        env:
+          AWS_CFN_EXECUTION_ROLE_ARN: ${{ secrets.AWS_CFN_EXECUTION_ROLE_ARN }}
+          AWS_SAM_ARTIFACT_BUCKET: ${{ secrets.AWS_SAM_ARTIFACT_BUCKET }}
+        run: |
+          sam deploy \
+            --template-file .aws-sam/build/template.yaml \
+            --stack-name "$STACK_NAME" \
+            --region "$AWS_REGION" \
+            --s3-bucket "$AWS_SAM_ARTIFACT_BUCKET" \
+            --s3-prefix "$STACK_NAME" \
+            --role-arn "$AWS_CFN_EXECUTION_ROLE_ARN" \
+            --capabilities CAPABILITY_IAM \
+            --no-confirm-changeset \
+            --no-fail-on-empty-changeset \
+            > "$RUNNER_TEMP/lab10-sam-deploy.log" 2>&1 || {
+              echo "::error::Sandbox deployment failed. Review stack events and IAM permissions in AWS."
+              exit 1
+            }
+          printf 'Deployed or already current at commit `%s`\n' "$(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"

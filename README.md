@@ -19,7 +19,8 @@ aws-cloud-learning/
 ├── .github/
 │   ├── pull_request_template.md
 │   └── workflows/
-│       └── capstone-checks.yml
+│       ├── capstone-checks.yml
+│       └── sandbox-deploy.yml
 ├── docs/
 │   ├── roadmap.md
 │   ├── advanced-roadmap.md
