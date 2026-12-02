@@ -5,7 +5,7 @@ Start after the [beginner roadmap](roadmap.md). Use the inventory API from [Lab 
 | Lab | Topic | Evidence of completion |
 | --- | --- | --- |
 | 09 | [Capstone quality checks](../labs/09-capstone-quality-checks/README.md) | Read the PR check results, run them locally, and explain what a green check covers. |
-| 10 · Planned | Sandbox deployments with GitHub OIDC | Use temporary credentials from a scoped AWS role to deploy from an explicitly triggered workflow. Review the change and demonstrate redeployment of a known-good revision. |
+| 10 | [Sandbox deployments with GitHub OIDC](../labs/10-sandbox-oidc-deployment/README.md) | Use temporary credentials from a scoped AWS role to deploy from an explicitly triggered workflow. Review the change and demonstrate redeployment of a known-good revision. |
 | 11 · Planned | Asynchronous processing and retries | Add an inventory event consumer. Handle duplicate events, send a deliberately failed event to a dead-letter queue, and verify it can be retried safely. |
 | 12 · Planned | Observability and incident response | Build a dashboard and an alarm for a meaningful symptom. Use logs and metrics to diagnose a controlled failure and record the recovery steps. |
 | 13 · Planned | Security, performance, and cost | Review IAM permissions and audit evidence. Run a bounded load test in a sandbox and report latency, errors, and estimated cost at the tested load. |
