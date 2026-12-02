@@ -23,7 +23,7 @@ Use continuous integration (CI) to run the [inventory API](../08-serverless-inve
    sam build --template-file template.yaml
    ```
 
-4. Open a feature-branch PR against `main` and select **Checks → Capstone checks**. Open the job for `labs/08-serverless-inventory-api` and find the six handler tests, the valid SAM template message, and **Build Succeeded**. Review any additional lab jobs before merging. [Contribution guide](../../CONTRIBUTING.md)
+4. Open a feature-branch PR against `main` and select **Checks → Capstone checks**. Open the job for `labs/08-serverless-inventory-api` and find the unit test results, the valid SAM template message, and **Build Succeeded**. Review any additional lab jobs before merging. [Contribution guide](../../CONTRIBUTING.md)
 
 ## Validation
 
