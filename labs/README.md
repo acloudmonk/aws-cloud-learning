@@ -12,6 +12,7 @@ The [roadmap](../docs/roadmap.md) describes the planned exercises. Add each lab 
 - [Lab 08 · Build a serverless inventory API](08-serverless-inventory-api/README.md)
 - [Lab 09 · Run capstone quality checks in GitHub Actions](09-capstone-quality-checks/README.md)
 - [Lab 10 · Deploy to a sandbox with GitHub OIDC](10-sandbox-oidc-deployment/README.md)
+- [Lab 11 · Process inventory events with SQS and Lambda](11-async-inventory-events/README.md)
 
 ```text
 labs/01-account-and-cli/

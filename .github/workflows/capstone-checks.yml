@@ -9,15 +9,21 @@ permissions:
 
 jobs:
   validate:
-    name: Test, lint, and build the capstone
+    name: Test, lint, and build (${{ matrix.lab }})
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        lab:
+          - labs/08-serverless-inventory-api
+          - labs/11-async-inventory-events
     env:
       AWS_EC2_METADATA_DISABLED: 'true'
       SAM_CLI_TELEMETRY: '0'
     defaults:
       run:
-        working-directory: labs/08-serverless-inventory-api
+        working-directory: ${{ matrix.lab }}
 
     steps:
       - name: Check out the pull request
