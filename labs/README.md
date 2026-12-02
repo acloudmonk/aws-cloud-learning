@@ -10,6 +10,7 @@ The [roadmap](../docs/roadmap.md) describes the planned exercises. Add each lab 
 - [Lab 06 · Deliver SNS notifications to an SQS queue](06-sns-and-sqs/README.md)
 - [Lab 07 · Define a Lambda stack with AWS SAM](07-sam-and-cloudformation/README.md)
 - [Lab 08 · Build a serverless inventory API](08-serverless-inventory-api/README.md)
+- [Lab 09 · Run capstone quality checks in GitHub Actions](09-capstone-quality-checks/README.md)
 
 ```text
 labs/01-account-and-cli/
@@ -22,5 +23,6 @@ Add code or infrastructure templates beside the lab README once the exercise nee
 2. **Prerequisites** — Tools, profile, region, permissions, and expected cost.
 3. **Steps** — Console steps or reproducible commands with placeholders.
 4. **Validation** — Expected behavior or sanitized output.
-5. **Cleanup** — How to remove lab-owned resources and verify removal.
-6. **References** — Relevant official AWS resources and any videos used.
+5. **Troubleshooting** — Common failures and how to reproduce or diagnose them.
+6. **Rollback or cleanup** — How to undo the change or remove lab-owned resources and verify removal.
+7. **References** — Relevant official AWS resources and any videos used.
