@@ -14,6 +14,8 @@ Before committing, check `git status --short`, stage specific files, then read `
 
 Review the PR's **Files changed** and validation notes manually before merging. Request an independent reviewer when one is available. Keep each PR focused on one lab or related change and delete its feature branch after merging.
 
+Open the **Checks** tab and review the **Capstone checks** result as part of that manual review. The workflow runs the tests, SAM lint, and SAM build against the capstone. [Lab 09](labs/09-capstone-quality-checks/README.md) shows how to read its results and reproduce failures.
+
 ## Keep credentials out of GitHub
 
 - Use temporary credentials through an [IAM Identity Center CLI profile](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html) when available, and use IAM roles for AWS workloads. Keep AWS profiles and credential files in your home directory.
