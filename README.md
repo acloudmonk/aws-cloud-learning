@@ -5,7 +5,7 @@ Learn AWS through hands-on labs that progress from account setup to building and
 ## Start here
 
 1. Follow the [beginner roadmap](docs/roadmap.md). Start with Week 1 to set up account access and billing alerts.
-2. Continue with the [advanced roadmap](docs/advanced-roadmap.md) to add delivery, reliability, and operations skills. The [expert roadmap](docs/expert-roadmap.md) outlines the architecture and recovery exercises that follow.
+2. Continue with the [advanced roadmap](docs/advanced-roadmap.md) to add delivery, reliability, and operations skills. Follow the [expert roadmap](docs/expert-roadmap.md) for governance, audit, and recovery, then finish with the [Well-Architected review](labs/18-well-architected-review/README.md).
 3. Use the [learning resources](docs/resources.md) and [lab guide](labs/README.md) as you work.
 4. Read the [contribution guide](CONTRIBUTING.md) before committing or opening a pull request.
 
