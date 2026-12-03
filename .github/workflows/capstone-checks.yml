@@ -60,3 +60,45 @@ jobs:
       - name: Build the SAM application
         if: ${{ !matrix.lint_only }}
         run: sam build --template-file template.yaml
+
+  container-lab:
+    name: Verify the container and PostgreSQL lab
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: labs/14-container-database-architecture
+
+    steps:
+      - name: Check out the pull request
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Generate a disposable local database password
+        run: |
+          password="$(python3 -c 'import secrets; print(secrets.token_urlsafe(24))')"
+          echo "::add-mask::$password"
+          echo "LAB_DB_PASSWORD=$password" >> "$GITHUB_ENV"
+
+      - name: Start the local stack
+        run: docker compose up --build --detach --wait --wait-timeout 120
+
+      - name: Verify a read and recover from database downtime
+        run: |
+          base_url=http://127.0.0.1:8080
+          curl --fail --silent --show-error "$base_url/ready"
+          curl --fail --silent --show-error "$base_url/items/notebook" |
+            python3 -c 'import json, sys; assert json.load(sys.stdin) == {"itemId": "notebook", "name": "Notebook", "quantity": 8}'
+
+          docker compose stop db
+          code="$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' "$base_url/ready")"
+          test "$code" = 503
+          curl --fail --silent --show-error "$base_url/health"
+
+          docker compose up --detach --wait --wait-timeout 120
+          curl --fail --silent --show-error --retry 5 --retry-connrefused "$base_url/ready"
+
+      - name: Remove the local stack and disposable database volume
+        if: always()
+        run: docker compose down --volumes
