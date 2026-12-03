@@ -16,6 +16,7 @@ The [roadmap](../docs/roadmap.md) describes the planned exercises. Add each lab 
 - [Lab 12 · Monitor inventory events and respond to an incident](12-observability-and-incident-response/README.md)
 - [Lab 13 · Review security, performance, and cost](13-security-performance-and-cost/README.md)
 - [Lab 14 · Run a containerized inventory service with PostgreSQL](14-container-database-architecture/README.md)
+- [Lab 15 · Design multi-account AWS governance](15-multi-account-governance/README.md)
 
 ```text
 labs/01-account-and-cli/
