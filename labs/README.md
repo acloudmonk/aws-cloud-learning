@@ -1,6 +1,6 @@
 # AWS labs
 
-The [roadmap](../docs/roadmap.md) describes the planned exercises. Add each lab on its own feature branch as you reach it.
+Follow the [beginner](../docs/roadmap.md), [advanced](../docs/advanced-roadmap.md), and [expert](../docs/expert-roadmap.md) roadmaps. Add each lab on its own feature branch as you reach it.
 
 - [Lab 01 · AWS account, billing, and CLI setup](01-account-and-cli/README.md)
 - [Lab 02 · Store a file in a private S3 bucket](02-private-s3-bucket/README.md)
@@ -19,6 +19,7 @@ The [roadmap](../docs/roadmap.md) describes the planned exercises. Add each lab 
 - [Lab 15 · Design multi-account AWS governance](15-multi-account-governance/README.md)
 - [Lab 16 · Trace cross-account access and audit activity](16-cross-account-access-and-audit/README.md)
 - [Lab 17 · Restore inventory data and measure recovery](17-backup-restore-and-disaster-recovery/README.md)
+- [Lab 18 · Review the inventory API against the AWS Well-Architected Framework](18-well-architected-review/README.md)
 
 ```text
 labs/01-account-and-cli/
