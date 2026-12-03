@@ -5,7 +5,7 @@ Start after the [advanced roadmap](advanced-roadmap.md). Use the inventory API a
 | Lab | Topic | Evidence of completion |
 | --- | --- | --- |
 | 15 | [Multi-account governance](../labs/15-multi-account-governance/README.md) | Design a landing zone and use tabletop requests to explain how service control policies restrict sandbox activity. |
-| 16 · Planned | Cross-account access and audit | Map deployment, operator, and audit roles. Trace how an account's activity reaches centralized CloudTrail logs. Show how you would verify an intended action succeeds and an out-of-scope action is denied. |
+| 16 | [Cross-account access and audit](../labs/16-cross-account-access-and-audit/README.md) | Map deployment, operator, and audit roles. Review a two-sided IAM trust relationship and use synthetic CloudTrail events to trace one allowed and two denied requests. |
 | 17 · Planned | Backup, restore, and disaster recovery | Define a recovery time objective and a recovery point objective. Restore or simulate recovery of the inventory data and report actual elapsed time and the amount of data lost or recovered. |
 | 18 · Planned | Well-Architected review | Defend the proposed design against workload requirements. Record trade-offs, runbooks, cost assumptions, unresolved risks, and prioritized improvements in a reviewed PR. |
 
