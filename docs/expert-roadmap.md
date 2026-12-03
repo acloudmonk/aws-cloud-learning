@@ -16,3 +16,11 @@ Start governance and cross-account work with diagrams and policy review. Use an 
 - [AWS multi-account strategy for Control Tower](https://docs.aws.amazon.com/controltower/latest/userguide/aws-multi-account-landing-zone.html)
 - [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html)
 - [Reliability pillar](https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html)
+
+## Expert completion checklist
+
+- [ ] I completed the Lab 15 governance design, the Lab 16 audit trace, and the Lab 17 local restore and recovery plan.
+- [ ] I wrote my own Lab 18 review across all six pillars, linked earlier evidence, and recorded assumptions, gaps, and prioritized improvements.
+- [ ] I submitted the sanitized review for manual review in a PR and recorded the feedback and any remaining verification work.
+
+The reviewed [Lab 18 deliverable](../labs/18-well-architected-review/README.md#4-prioritize-and-submit-the-review) is the final course checkpoint.

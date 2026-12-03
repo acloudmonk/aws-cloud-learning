@@ -2,6 +2,8 @@
 
 Use the official guides for current instructions and pricing. Videos help explain the concepts, and AWS console screens and plan terms can change after recording.
 
+The table below follows the beginner roadmap. For Labs 09–18, use the **References** section in each lab for its official documentation and YouTube resources. [Lab index](../labs/README.md#lab-sequence)
+
 ## Official AWS references
 
 | Roadmap stage | Reference |

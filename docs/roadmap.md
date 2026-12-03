@@ -18,3 +18,11 @@ Plan for eight weeks at roughly three to five hours per week. For each week, rea
 Use AWS Educate or another provisioned sandbox when possible. In your own AWS account, check the Free Tier offer for your account, estimate costs, set a budget alert, and use a single region where practical. Budget notifications can arrive after costs accrue. Avoid leaving chargeable resources running between sessions. [AWS cost controls tutorial](https://docs.aws.amazon.com/hands-on/latest/control-your-costs-free-tier-budgets/control-your-costs-free-tier-budgets.html)
 
 For temporary CLI access, follow the AWS IAM Identity Center guide and choose a named profile such as `aws-learning`. Use a lab-specific role with the permissions required by the exercise. [AWS CLI SSO guide](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html)
+
+## Beginner completion checklist
+
+- [ ] I worked through Labs 01–06 in order and recorded the results or pending checks for my available practice modes.
+- [ ] I built and tested the Lab 07 SAM example and the Lab 08 inventory API locally. I can explain how a request reaches the database and how IAM controls access.
+- [ ] I marked any live checks I did not run and verified cleanup for the resources I created.
+
+Continue with the [advanced roadmap](advanced-roadmap.md).

@@ -8,6 +8,7 @@ Review who can deploy and call the [inventory API](../08-serverless-inventory-ap
 
 - Review the Lab 08 [template](../08-serverless-inventory-api/template.yaml) and [Lab 10's deployment roles](../10-sandbox-oidc-deployment/README.md#2-prepare-the-aws-roles-and-private-artifact-bucket). Use Python 3.12 and Boto3 as in Lab 08.
 - For a live exercise, use only your approved sandbox and your own Lab 08 API. Use a caller with `execute-api:Invoke` for the intended route, plus approved read access to CloudWatch and CloudTrail if you plan to inspect their evidence. Set up the synthetic notebook item first.
+- If you cleaned up Lab 08, redeploy it and create the notebook item using its [deployment and signed request steps](../08-serverless-inventory-api/README.md#3-optionally-deploy-and-try-signed-requests). Use the cleanup links below after this session.
 - Review API Gateway, Lambda, DynamoDB, CloudWatch, and data transfer rates before deploying. Use the [review worksheet](review-worksheet.md) to estimate costs before and after a run. You can complete the same review offline using its tabletop example.
 
 ## Steps
