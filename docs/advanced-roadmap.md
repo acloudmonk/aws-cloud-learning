@@ -9,7 +9,7 @@ Start after the [beginner roadmap](roadmap.md). Use the inventory API from [Lab 
 | 11 | [Asynchronous inventory events](../labs/11-async-inventory-events/README.md) | Process inventory events idempotently, identify partial batch failures, and redrive a simulated failure from the dead-letter queue. |
 | 12 | [Observability and incident response](../labs/12-observability-and-incident-response/README.md) | Use a CloudWatch dashboard, DLQ alarm, and runbook to diagnose the Lab 11 failure and verify recovery. |
 | 13 | [Security, performance, and cost](../labs/13-security-performance-and-cost/README.md) | Review IAM and deployment audit evidence, sample read latency and failures, and estimate cost from measured usage. |
-| 14 · Planned | Container and database architecture | Trace a request through a load balancer, an ECS service, and RDS. Document network boundaries and operating costs. Use a design exercise when a live environment is unavailable. |
+| 14 | [Container and database architecture](../labs/14-container-database-architecture/README.md) | Run a containerized service with PostgreSQL, observe a dependency failure, and design its AWS equivalent with ECS, an ALB, and private RDS. |
 
 Keep each lab on a feature branch and open a PR for manual review. Run local checks first. Before any cloud exercise, confirm sandbox access, estimate costs, and document how to verify cleanup.
 
