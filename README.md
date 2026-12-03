@@ -4,10 +4,9 @@ Learn AWS through hands-on labs that progress from account setup to building and
 
 ## Start here
 
-1. Follow the [beginner roadmap](docs/roadmap.md). Start with Week 1 to set up account access and billing alerts.
-2. Continue with the [advanced roadmap](docs/advanced-roadmap.md) to add delivery, reliability, and operations skills. Follow the [expert roadmap](docs/expert-roadmap.md) for governance, audit, and recovery, then finish with the [Well-Architected review](labs/18-well-architected-review/README.md).
-3. Use the [learning resources](docs/resources.md) and [lab guide](labs/README.md) as you work.
-4. Read the [contribution guide](CONTRIBUTING.md) before committing or opening a pull request.
+1. Use the [getting started guide](docs/start-here.md) to set up your own copy of the repository and open a practice pull request.
+2. Follow the roadmaps in order. Start with [Beginner · Labs 01–08](docs/roadmap.md), continue with [Advanced · Labs 09–14](docs/advanced-roadmap.md), and finish with [Expert · Labs 15–18](docs/expert-roadmap.md).
+3. Use the [lab index](labs/README.md) to see which exercises run locally, need AWS access, or can be done as tabletop exercises. The [learning resources](docs/resources.md) point to official guides and videos.
 
 ## Repository structure
 
@@ -25,11 +24,10 @@ aws-cloud-learning/
 │   ├── roadmap.md
 │   ├── advanced-roadmap.md
 │   ├── expert-roadmap.md
-│   └── resources.md
+│   ├── resources.md
+│   └── start-here.md
 └── labs/
     └── README.md
 ```
 
 Add each exercise under `labs/<number>-<topic>/`. Keep its instructions, sample data, code, and infrastructure templates together.
-
-Install AWS CLI v2 for cloud exercises. Labs 07–09 use Python 3.12 and the AWS SAM CLI.

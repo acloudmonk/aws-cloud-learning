@@ -23,12 +23,12 @@ Use continuous integration (CI) to run the [inventory API](../08-serverless-inve
    sam build --template-file template.yaml
    ```
 
-4. Open a feature-branch PR against `main` and select **Checks → Capstone checks**. Open the job for `labs/08-serverless-inventory-api` and find the unit test results, the valid SAM template message, and **Build Succeeded**. Review any additional lab jobs before merging. [Contribution guide](../../CONTRIBUTING.md)
+4. Add a sanitized note about your local results on a feature branch. Open a PR against `main` in your practice repository and select **Checks → Capstone checks**. Open the job for `labs/08-serverless-inventory-api` and find the unit test results, the valid SAM template message, and **Build Succeeded**. Review any additional lab jobs before merging. If you cannot run Actions, record your local results and mark hosted verification pending. [Practice PR setup](../../docs/start-here.md#open-a-practice-pull-request)
 
 ## Validation
 
 - [ ] I can explain why the PR workflow performs no AWS deployment.
-- [ ] I verified that the unit tests, lint, and build passed in the PR's check run.
+- [ ] I verified that the unit tests, lint, and build passed in the PR's check run, or recorded my local results and marked hosted verification pending.
 - [ ] I reviewed the diff and understand what still requires live verification, including API authorization and deployment behavior.
 
 ## Troubleshooting
