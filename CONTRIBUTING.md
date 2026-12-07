@@ -16,6 +16,10 @@ Review the PR's **Files changed** and validation notes manually before merging. 
 
 Open the **Checks** tab and review the **Capstone checks** results as part of that manual review. The workflow lints the selected lab templates, tests and builds the Lambda applications, and runs the Lab 14 container exercise. [Lab 09](labs/09-capstone-quality-checks/README.md) shows how to read the results and reproduce failures.
 
+## Remove the GitHub source branch after merging
+
+After a PR is manually merged into `main`, the source branch should be removed. GitHub's repository setting **Automatically delete head branches** handles eligible branches after merge. The setting applies repository-wide. For a PR from a fork, the fork's setting and the merger's write access to the fork determine whether GitHub can delete the branch. If an eligible branch remains, verify that it contains no later commits and use **Delete branch** on the merged PR if you have permission. [GitHub automatic branch deletion](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-the-automatic-deletion-of-branches)
+
 ## Required local cleanup after merging
 
 On GitHub, confirm that the PR for your feature branch is marked **Merged** and that its base branch was `main` in the repository configured as `origin`. If you worked in a fork, check the PR in that fork. Find the full SHA of the merge result in the PR. Run these commands from the repository root.
